@@ -108,7 +108,7 @@ pub(crate) fn material_section(app: &mut TextureCraftApp, sheet: &mut PropertySh
                 }
             }
             #[cfg(not(target_arch = "wasm32"))]
-            if sheet.button(ic::ARROW_SQUARE_OUT, tr("Open in MaterialCraft")).clicked() {
+            if sheet.button(ic::ARROW_SQUARE_OUT, tr("Open in Fogbreak Material")).clicked() {
                 crate::dock::open_link_in_materialcraft(app, layer, link);
             }
         }

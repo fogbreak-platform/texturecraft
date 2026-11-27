@@ -24,9 +24,6 @@ use std::process::Command;
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-changed=src/build_channel.rs");
-    for icon in [build_channel::windows_icon_path(false), build_channel::windows_icon_path(true)] {
-        println!("cargo:rerun-if-changed={icon}");
-    }
     for var in [
         "TEXTURECRAFT_BUILD_SHA",
         "TEXTURECRAFT_BUILD_DATE",
@@ -109,18 +106,17 @@ fn today() -> Option<String> {
 fn windows_resources(nightly: bool, built_version: &str) {
     let name = std::env::var("CARGO_PKG_NAME").unwrap_or_else(|_| "texturecraft".into());
     let description = if name.ends_with("-cli") {
-        if nightly { "TextureCraft Nightly command-line tool" } else { "TextureCraft command-line tool" }
+        if nightly { "Fogbreak Texture Nightly command-line tool" } else { "Fogbreak Texture command-line tool" }
     } else if nightly {
-        "TextureCraft Nightly 3D texture painter"
+        "Fogbreak Texture Nightly 3D texture painter"
     } else {
-        "TextureCraft 3D texture painter"
+        "Fogbreak Texture 3D texture painter"
     };
     let mut res = winresource::WindowsResource::new();
-    res.set_icon(build_channel::windows_icon_path(nightly))
-        .set("ProductName", if nightly { "TextureCraft Nightly" } else { "TextureCraft" })
+    res.set("ProductName", if nightly { "Fogbreak Texture Nightly" } else { "Fogbreak Texture" })
         .set("FileDescription", description)
-        .set("CompanyName", "Learning Machines LLC")
-        .set("LegalCopyright", "Copyright (c) the TextureCraft contributors. MIT OR Apache-2.0.")
+        .set("CompanyName", "Fogbreak")
+        .set("LegalCopyright", "Copyright (c) the contributors. MIT OR Apache-2.0.")
         .set("OriginalFilename", &format!("{name}.exe"))
         .set("InternalName", &name);
     if nightly {

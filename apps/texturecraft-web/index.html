@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
   <meta name="color-scheme" content="dark">
-  <title>TextureCraft</title>
+  <title>Fogbreak Texture</title>
   <link data-trunk rel="rust" data-bin="texturecraft-web" data-cargo-profile="wasm-release" data-wasm-opt="z" data-weak-refs />
   <style>
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; background: #1c1c1c; }
@@ -18,12 +18,12 @@
     #texturecraft_loading a { color: #e0e0e0; pointer-events: auto; }
     /* Indeterminate while the WebAssembly downloads (the page has no script to measure it); the
        app sets its value through the startup steps once it runs. */
-    #texturecraft_progress { width: min(280px, 70vw); height: 4px; border: 0; border-radius: 2px; background: #333; color: #2f86eb; accent-color: #2f86eb; }
+    #texturecraft_progress { width: min(280px, 70vw); height: 4px; border: 0; border-radius: 2px; background: #333; color: #087F9C; accent-color: #087F9C; }
     #texturecraft_progress::-webkit-progress-bar { background: #333; border-radius: 2px; }
-    #texturecraft_progress::-webkit-progress-value { background: #2f86eb; border-radius: 2px; }
-    #texturecraft_progress::-moz-progress-bar { background: #2f86eb; border-radius: 2px; }
+    #texturecraft_progress::-webkit-progress-value { background: #087F9C; border-radius: 2px; }
+    #texturecraft_progress::-moz-progress-bar { background: #087F9C; border-radius: 2px; }
     /* Styled progress bars lose the native "busy" animation: a sweep stands in while downloading. */
-    #texturecraft_progress:indeterminate { background: linear-gradient(90deg, #333 0%, #2f86eb 50%, #333 100%) 0 0 / 300% 100%;
+    #texturecraft_progress:indeterminate { background: linear-gradient(90deg, #333 0%, #087F9C 50%, #333 100%) 0 0 / 300% 100%;
       animation: texturecraft-busy 1.4s linear infinite; }
     #texturecraft_progress:indeterminate::-webkit-progress-bar { background: transparent; }
     #texturecraft_progress:indeterminate::-moz-progress-bar { background: transparent; }
@@ -38,10 +38,10 @@
 <body>
   <canvas id="texturecraft_canvas"></canvas>
   <div id="texturecraft_loading" role="status" aria-live="polite">
-    <h1>TextureCraft</h1>
-    <progress id="texturecraft_progress" max="1" aria-label="Loading TextureCraft"></progress>
+    <h1>Fogbreak Texture</h1>
+    <progress id="texturecraft_progress" max="1" aria-label="Loading Fogbreak Texture"></progress>
     <p id="texturecraft_status">Downloading&hellip;</p>
-    <p id="texturecraft_stalled">This is taking longer than usual. If TextureCraft doesn't start, its files may have failed to
+    <p id="texturecraft_stalled">This is taking longer than usual. If Fogbreak Texture doesn't start, its files may have failed to
       download or come from a different version of this page. <a href="">Reload</a> to try again; the browser
       console lists what failed.</p>
   </div>

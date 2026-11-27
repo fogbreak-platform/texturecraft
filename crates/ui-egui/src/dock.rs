@@ -2794,7 +2794,7 @@ pub(crate) fn open_link_in_materialcraft(app: &mut TextureCraftApp, layer: Layer
         .and_then(|package| std::fs::write(&path, package.as_slice()).map_err(|err| texturecraft_engine::EngineError::Other(err.to_string())))
         .and_then(|()| texturecraft_engine::link_cmds::open_in_materialcraft(&path));
     match opened {
-        Ok(()) => app.toast(tr("Opened in MaterialCraft: use File > Send to TextureCraft there to bring your changes back"), false),
+        Ok(()) => app.toast(tr("Opened in Fogbreak Material: use File > Send to Fogbreak Texture there to bring your changes back"), false),
         Err(e) => app.toast(e.to_string(), true),
     }
 }

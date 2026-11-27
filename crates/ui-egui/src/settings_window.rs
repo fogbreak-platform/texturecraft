@@ -513,7 +513,7 @@ fn general(
         if crate::has_data_root() {
             ui.label(RichText::new(crate::data_dir().display().to_string()).small().color(tk.text_dim))
                 .labelled_by(label)
-                .on_hover_text(tr("TextureCraft Nightly keeps its data in its own profile."));
+                .on_hover_text(tr("Fogbreak Texture keeps its data in its own profile."));
             return;
         }
 

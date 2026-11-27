@@ -44,7 +44,7 @@ pub(crate) fn show(app: &mut TextureCraftApp, ctx: &egui::Context) {
             tr("Apply triangulation"),
             &[
                 tr("Splits every face with more than three corners into triangles; triangles stay as they are."),
-                tr("TextureCraft keeps meshes as triangles, so the exported mesh is always triangulated."),
+                tr("Fogbreak Texture keeps meshes as triangles, so the exported mesh is always triangulated."),
             ],
         );
         option(

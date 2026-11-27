@@ -272,7 +272,7 @@ mod web {
 
     /// File > Open Sample Project: choose a saved TextureCraft project.
     pub fn open_sample_project(ctx: &egui::Context) {
-        pick(ctx, tr("TextureCraft project"), &[PROJECT_EXT], false, Pick::Open);
+        pick(ctx, tr("Fogbreak Texture project"), &[PROJECT_EXT], false, Pick::Open);
     }
 
     /// File › Import material: pick materials; they add as layers on a later frame.

@@ -331,7 +331,7 @@ fn about(app: &mut TextureCraftApp, ctx: &egui::Context) {
     let mut open = app.ui.windows.about;
     let name = crate::os_window::name();
     // A Nightly window names its channel in the title too; the stable title keeps its translations.
-    let title = if name == "TextureCraft" { tr("About TextureCraft").to_owned() } else { trf("About {app}", &[("app", &name)]) };
+    let title = if name == "Fogbreak Texture" { tr("About Fogbreak Texture").to_owned() } else { trf("About {app}", &[("app", &name)]) };
     dialog(ctx, "about", &title, &mut open).show(ctx, |ui| {
         ui.vertical_centered(|ui| {
             ui.label(RichText::new(name).size(22.0).strong().color(tk.text_strong));
@@ -340,10 +340,9 @@ fn about(app: &mut TextureCraftApp, ctx: &egui::Context) {
             ui.label(tr("3D texture painting: layers, masks, smart materials, mesh map baking and export."));
             ui.label(tr("Free and open source (MIT OR Apache-2.0), written in Rust."));
             ui.add_space(6.0);
-            ui.hyperlink_to(tr("Join the ArtCraft community on Discord"), "https://discord.gg/artcraft");
-            ui.hyperlink_to("getartcraft.com/apps/texturecraft", "https://getartcraft.com/apps/texturecraft");
+            ui.hyperlink_to("fogbreak.io", "https://fogbreak.io");
             ui.add_space(6.0);
-            ui.label(RichText::new(tr("Made by the ArtCraft team and community.")).color(tk.text_dim));
+            ui.label(RichText::new(tr("Open-source 3D texture painting for Fogbreak.")).color(tk.text_dim));
         });
     });
     app.ui.windows.about = open;
@@ -354,7 +353,7 @@ pub(crate) fn log_text(entries: &[texturecraft_engine::LogEntry]) -> String {
     use std::fmt::Write as _;
 
     const UTC_FORMAT: &str = "%Y-%m-%dT%H:%M:%S%.6fZ";
-    let mut text = String::from("TextureCraft log, exported ");
+    let mut text = String::from("Fogbreak Texture log, exported ");
     let _ = chrono::Utc::now().naive_utc().format(UTC_FORMAT).write_to(&mut text);
     text.push('\n');
 
@@ -564,12 +563,12 @@ pub(crate) fn import_materialx(app: &mut TextureCraftApp, path: &str) -> bool {
 pub fn file_action(app: &mut TextureCraftApp, _ctx: &egui::Context, id: &str) -> bool {
     match id {
         "file.open" => {
-            let dialog = FileDialog::open().filter(tr("TextureCraft project or mesh"), crate::web_files::OPEN_EXTS);
+            let dialog = FileDialog::open().filter(tr("Fogbreak Texture project or mesh"), crate::web_files::OPEN_EXTS);
             app.ask_file(dialog, Bound::App, open_picked);
             true
         }
         "project.sample" => {
-            let dialog = FileDialog::open().title(tr("Open Sample Project")).filter(tr("TextureCraft project"), &[texturecraft_engine::core::PROJECT_EXT]);
+            let dialog = FileDialog::open().title(tr("Open Sample Project")).filter(tr("Fogbreak Texture project"), &[texturecraft_engine::core::PROJECT_EXT]);
             let dialog = match crate::sample_project::install(&app.samples_folder) {
                 Ok(()) => dialog.directory(app.samples_folder.clone()),
                 Err(error) => {
@@ -673,7 +672,7 @@ fn open_picked(app: &mut TextureCraftApp, paths: Vec<std::path::PathBuf>) {
 #[track_caller]
 fn ask_save_project(app: &mut TextureCraftApp, cmd: &'static str) {
     let name = crate::web_files::project_file_name(app);
-    let dialog = FileDialog::save().filter(tr("TextureCraft project"), &[texturecraft_engine::core::PROJECT_EXT]).file_name(name);
+    let dialog = FileDialog::save().filter(tr("Fogbreak Texture project"), &[texturecraft_engine::core::PROJECT_EXT]).file_name(name);
 
     // Saving a copy cannot satisfy the unsaved-changes prompt
     let for_prompt = app.saving_for_prompt && cmd == "file.saveAs";

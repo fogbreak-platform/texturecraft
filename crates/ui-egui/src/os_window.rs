@@ -52,12 +52,12 @@ pub fn app_id() -> &'static str {
 
 pub const fn name_for(identity: LaunchIdentity) -> &'static str {
     match identity {
-        LaunchIdentity::Stable => "TextureCraft",
-        LaunchIdentity::NightlyV1 => "TextureCraft Nightly",
+        LaunchIdentity::Stable => "Fogbreak Texture",
+        LaunchIdentity::NightlyV1 => "Fogbreak Texture Nightly",
     }
 }
 
-/// The app's name in this window: "TextureCraft" or "TextureCraft Nightly".
+/// The app's name in this window: "Fogbreak Texture" or "Fogbreak Texture Nightly".
 pub fn name() -> &'static str {
     name_for(identity())
 }
@@ -99,8 +99,8 @@ mod tests {
         assert_eq!(id_for(LaunchIdentity::NightlyV1), NIGHTLY_APP_ID);
         assert!(stable_services_for(LaunchIdentity::Stable));
         assert!(!stable_services_for(LaunchIdentity::NightlyV1));
-        assert_eq!(name_for(LaunchIdentity::Stable), "TextureCraft");
-        assert_eq!(name_for(LaunchIdentity::NightlyV1), "TextureCraft Nightly");
+        assert_eq!(name_for(LaunchIdentity::Stable), "Fogbreak Texture");
+        assert_eq!(name_for(LaunchIdentity::NightlyV1), "Fogbreak Texture Nightly");
     }
 
     #[test]
@@ -108,7 +108,7 @@ mod tests {
         // The identity is a process-wide value set once at startup; without it the app is stable.
         assert_eq!(identity(), LaunchIdentity::Stable);
         assert_eq!(builder().app_id.as_deref(), Some(APP_ID));
-        assert_eq!(name(), "TextureCraft");
+        assert_eq!(name(), "Fogbreak Texture");
     }
 
     #[test]

@@ -24,7 +24,7 @@ use crate::property_sheet::PropertySheet;
 use crate::theme::{AXIS_COLORS, OPPOSITE_COLORS, Tokens};
 
 /// Where TextureCraft's filters come from: the repository, without its scheme
-const AUTHOR_URL: &str = "github.com/storytold/texturecraft";
+const AUTHOR_URL: &str = "github.com/fogbreak-platform/texturecraft";
 
 /// What a filter's angle rows span, in degrees: one full turn of their dial
 pub(crate) const DIAL_DEGREES: RangeInclusive<f32> = 0.0..=FULL_TURN_DEGREES;
@@ -80,7 +80,7 @@ fn attributes(app: &TextureCraftApp, sheet: &mut PropertySheet<'_>, def: Option<
         sheet.attribute_text(tr("Description"), tr(about.description));
     }
     sheet.attribute(tr("Category"), tr("Filter"));
-    sheet.attribute(tr("Author"), "TextureCraft");
+    sheet.attribute(tr("Author"), "Fogbreak Texture");
     sheet.attribute(tr("Author URL"), AUTHOR_URL);
     if let Some(about) = about {
         sheet.attribute(tr("Tags"), &about.tags.iter().map(|tag| tr(tag)).collect::<Vec<_>>().join(", "));

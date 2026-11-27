@@ -1,6 +1,6 @@
 [package]
 name = "texturecraft-cli"
-description = "Headless TextureCraft: info, run, batch, bake, export, render, MCP server, JSON-lines server"
+description = "Headless Fogbreak Texture: info, run, batch, bake, export, render, MCP server, JSON-lines server"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

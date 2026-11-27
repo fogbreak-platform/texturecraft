@@ -7,11 +7,8 @@
 
 use std::process::Command;
 
-const ICON: &str = "../../assets/app-icon/texturecraft.ico";
-
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
-    println!("cargo:rerun-if-changed={ICON}");
     for var in ["TEXTURECRAFT_BUILD_SHA", "TEXTURECRAFT_BUILD_DATE", "TEXTURECRAFT_REQUIRE_WINRES", "SOURCE_DATE_EPOCH"] {
         println!("cargo:rerun-if-env-changed={var}");
     }
@@ -54,10 +51,9 @@ fn today() -> Option<String> {
 
 fn windows_resources() {
     let mut res = winresource::WindowsResource::new();
-    res.set_icon(ICON)
-        .set("ProductName", "TextureCraft")
-        .set("FileDescription", "TextureCraft command-line tool")
-        .set("CompanyName", "Learning Machines LLC")
+    res.set("ProductName", "Fogbreak Texture")
+        .set("FileDescription", "Fogbreak Texture command-line tool")
+        .set("CompanyName", "Fogbreak")
         .set("LegalCopyright", "Copyright (c) the TextureCraft contributors. MIT OR Apache-2.0.")
         .set("OriginalFilename", "texturecraft-cli.exe")
         .set("InternalName", "texturecraft-cli");

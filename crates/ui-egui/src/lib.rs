@@ -173,7 +173,7 @@ mod source_slot;
 pub mod state;
 mod surface_paint_point;
 pub mod symmetry;
-pub mod theme;
+pub pub mod theme;
 pub mod thumbs;
 mod tile_edits;
 mod tile_picture;
@@ -212,9 +212,9 @@ pub use state::UiState;
 /// The app as the updater knows it: its releases, and the icon and color of its update prompt.
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft_update::App = craft_update::App {
-    icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.texturecraft.png")),
-    accent: Some([0xc2, 0x67, 0x2b]),
-    ..craft_update::App::new("texturecraft", "TextureCraft", "3D texture painting", "storytold/texturecraft")
+    icon_png: None,
+    accent: Some([0x08, 0x7f, 0x9c]),
+    ..craft_update::App::new("texturecraft", "Fogbreak Texture", "3D texture painting", "fogbreak-platform/texturecraft")
 };
 
 /// A texture set resize running on a worker thread (`Session::resize_task`).
@@ -251,7 +251,7 @@ pub const PAINTING_PAUSED: &str = i18n::n_("Painting is paused while a bake is s
 
 /// The browser build's notice when WebGPU is unavailable and wgpu fell back to WebGL2.
 pub const WEBGL_NOTICE: &str = i18n::n_(
-    "WebGPU isn't available in this browser, so TextureCraft runs on WebGL2: Rendering mode path traces on the CPU (slower) and large texture sets show at reduced resolution. A current Chrome, Edge or Safari has WebGPU.",
+    "WebGPU isn't available in this browser, so Fogbreak Texture runs on WebGL2: Rendering mode path traces on the CPU (slower) and large texture sets show at reduced resolution. A current Chrome, Edge or Safari has WebGPU.",
 );
 
 pub struct Toast {
@@ -719,7 +719,7 @@ impl TextureCraftApp {
 
         #[cfg(not(target_arch = "wasm32"))]
         if !self.link_imports.is_empty() || !self.link_cooks.is_empty() {
-            self.toast("Another MaterialCraft cook is still running", true);
+            self.toast("Another Fogbreak Material cook is still running", true);
             return;
         }
 
@@ -781,7 +781,7 @@ impl TextureCraftApp {
                 false
             }
             Err(std::sync::mpsc::TryRecvError::Disconnected) => {
-                done.push((c.layer, c.values.clone(), false, Err(texturecraft_engine::EngineError::Other("the MaterialCraft cook stopped".into()))));
+                done.push((c.layer, c.values.clone(), false, Err(texturecraft_engine::EngineError::Other("the Fogbreak Material cook stopped".into()))));
                 false
             }
         });

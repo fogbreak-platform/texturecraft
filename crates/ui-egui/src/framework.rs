@@ -68,11 +68,7 @@ pub fn install_headless(ctx: &egui::Context) {
 
 /// Who TextureCraft is to the framework's dialogs (the update dialogs show its name and icon).
 pub(crate) fn host() -> Arc<Host> {
-    Arc::new(
-        Host::builder(AppInfo { id: "texturecraft", name: "TextureCraft", version: texturecraft_engine::VERSION })
-            .icon_png(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.texturecraft.png"))
-            .build(),
-    )
+    Arc::new(Host::builder(AppInfo { id: "fogbreak-texture", name: "Fogbreak Texture", version: texturecraft_engine::VERSION }).build())
 }
 
 /// TextureCraft's own shortcut table keeps the keys the framework binds by default: Ctrl+Q is `ui.quit`, F6 is

@@ -44,26 +44,13 @@ const CORNER: f32 = 12.0;
 
 /// The app icon's PNGs (`assets/app-icon/hicolor`), smallest first: the strip draws the one that
 /// fills [`ICON`] points at the screen's scale without being stretched.
-const ICONS: [(f32, &[u8]); 5] = [
-    (16.0, include_bytes!("../../../assets/app-icon/hicolor/16x16/apps/ai.storyteller.texturecraft.png")),
-    (24.0, include_bytes!("../../../assets/app-icon/hicolor/24x24/apps/ai.storyteller.texturecraft.png")),
-    (32.0, include_bytes!("../../../assets/app-icon/hicolor/32x32/apps/ai.storyteller.texturecraft.png")),
-    (48.0, include_bytes!("../../../assets/app-icon/hicolor/48x48/apps/ai.storyteller.texturecraft.png")),
-    (64.0, include_bytes!("../../../assets/app-icon/hicolor/64x64/apps/ai.storyteller.texturecraft.png")),
-];
+const ICONS: [(f32, &[u8]); 0] = [];
 
 /// The override variable's prefix: `TEXTURECRAFT_TITLEBAR`.
 const PREFIX: craft_window::Prefix = craft_window::Prefix::new("TEXTURECRAFT");
 
-/// The Nightly strip's icon PNGs, same sizes: the deeper background tells the two windows apart at
-/// a glance and matches the packaged Nightly icon.
-const NIGHTLY_ICONS: [(f32, &[u8]); 5] = [
-    (16.0, include_bytes!("../../../assets/app-icon/nightly/16.png")),
-    (24.0, include_bytes!("../../../assets/app-icon/nightly/24.png")),
-    (32.0, include_bytes!("../../../assets/app-icon/nightly/32.png")),
-    (48.0, include_bytes!("../../../assets/app-icon/nightly/48.png")),
-    (64.0, include_bytes!("../../../assets/app-icon/nightly/64.png")),
-];
+/// The Nightly strip's icon PNGs, empty when unbundled.
+const NIGHTLY_ICONS: [(f32, &[u8]); 0] = [];
 
 impl TitleBar {
     /// Decide who draws the title bar; call once at startup, before the window is created, and

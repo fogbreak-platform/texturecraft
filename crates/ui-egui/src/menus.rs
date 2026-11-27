@@ -104,14 +104,14 @@ pub const CATALOG: &[Item] = &[
     it("Help", "Documentation", "ui.help.docs", None),
     it("Help", "Shortcuts List", "ui.help.shortcuts", None),
     sep("Help"),
-    it("Help", "Discord", "ui.help.discord", None),
+    it("Help", "Community", "ui.help.discord", None),
     it("Help", "Report a Bug", "ui.help.bug", None),
     it("Help", "Show Log", "ui.help.showLog", None),
     it("Help", "Export Log", "ui.help.exportLog", None),
     sep("Help"),
     #[cfg(not(target_arch = "wasm32"))]
     it("Help", "Check for Updates", "ui.help.checkForUpdates", None),
-    it("Help", "About TextureCraft", "ui.about", None),
+    it("Help", "About Fogbreak Texture", "ui.about", None),
 ];
 
 /// Ids the shell handles itself.
@@ -280,13 +280,13 @@ pub fn invoke(app: &mut TextureCraftApp, ctx: &egui::Context, id: &str) {
         "ui.about" => app.ui.windows.about = true,
         #[cfg(not(target_arch = "wasm32"))]
         "ui.help.checkForUpdates" => crate::updates_ui::request_check(app, ctx),
-        "ui.help.discord" => ctx.open_url(egui::OpenUrl::new_tab("https://discord.gg/artcraft")),
-        "ui.help.website" => ctx.open_url(egui::OpenUrl::new_tab("https://getartcraft.com/apps/texturecraft")),
-        "ui.help.docs" => ctx.open_url(egui::OpenUrl::new_tab("https://github.com/storytold/texturecraft#readme")),
-        "ui.help.releaseNotes" => ctx.open_url(egui::OpenUrl::new_tab("https://github.com/storytold/texturecraft/releases")),
+        "ui.help.discord" => ctx.open_url(egui::OpenUrl::new_tab("https://fogbreak.io")),
+        "ui.help.website" => ctx.open_url(egui::OpenUrl::new_tab("https://fogbreak.io")),
+        "ui.help.docs" => ctx.open_url(egui::OpenUrl::new_tab("https://github.com/fogbreak-platform/texturecraft#readme")),
+        "ui.help.releaseNotes" => ctx.open_url(egui::OpenUrl::new_tab("https://github.com/fogbreak-platform/texturecraft/releases")),
         "ui.help.showLog" => crate::windows::show_log(app, ctx),
         "ui.help.exportLog" => crate::windows::export_log(app),
-        "ui.help.bug" => ctx.open_url(egui::OpenUrl::new_tab("https://github.com/storytold/texturecraft/issues")),
+        "ui.help.bug" => ctx.open_url(egui::OpenUrl::new_tab("https://github.com/fogbreak-platform/texturecraft/issues")),
         _ => {
             if crate::windows::file_action(app, ctx, id) {
                 return;

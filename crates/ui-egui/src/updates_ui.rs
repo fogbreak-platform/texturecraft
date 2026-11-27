@@ -24,7 +24,7 @@ impl Default for Runtime {
 impl TextureCraftApp {
     /// Whether the app asks for a newer release when it starts (off until the desktop app turns it on).
     pub fn set_startup_update_check(&mut self, on: bool) {
-        // A Nightly install is updated by ArtCraft Launcher with the rest of the suite, never by
+        // A Nightly install is updated by Fogbreak Launcher with the rest of the suite, never by
         // the app: an in-app update would replace a copy the Launcher believes it manages.
         self.updates_rt.startup_check = on && crate::os_window::stable_services_allowed();
     }
@@ -34,7 +34,7 @@ impl TextureCraftApp {
 /// build the Launcher owns updates, so it says so instead of checking.
 pub(crate) fn request_check(app: &mut TextureCraftApp, ctx: &egui::Context) {
     if !crate::os_window::stable_services_allowed() {
-        app.toast(crate::i18n::tr("TextureCraft Nightly is updated by ArtCraft Launcher."), false);
+        app.toast(crate::i18n::tr("Fogbreak Texture Nightly is updated by Fogbreak Launcher."), false);
         return;
     }
     app.updates_rt.check_requested = true;
@@ -171,8 +171,8 @@ mod tests {
         let release = Release {
             tag: "v99.0.0".into(),
             version: craft_update::parse_version("99.0.0"),
-            name: "TextureCraft 99.0.0".into(),
-            html_url: "https://github.com/storytold/texturecraft/releases/tag/v99.0.0".into(),
+            name: "Fogbreak Texture 99.0.0".into(),
+            html_url: "https://github.com/fogbreak-platform/texturecraft/releases/tag/v99.0.0".into(),
             ..Default::default()
         };
         h.state_mut().updates_rt.updater.offer(release);
@@ -372,6 +372,6 @@ mod tests {
         assert_eq!(picked(Os::Linux, Arch::X64, PackageKind::AppImage).as_deref(), Some(names[3]));
         assert_eq!(picked(Os::Linux, Arch::X64, PackageKind::TarGz).as_deref(), Some(names[4]));
         assert_eq!(crate::UPDATE_APP.bundle_id(), "ai.storyteller.texturecraft");
-        assert_eq!(crate::UPDATE_APP.repo, "storytold/texturecraft");
+        assert_eq!(crate::UPDATE_APP.repo, "fogbreak-platform/texturecraft");
     }
 }

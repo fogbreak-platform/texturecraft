@@ -37,9 +37,9 @@ const DEFAULT_SIZE: [f32; 2] = [1600.0, 960.0];
 /// The smallest size the window can be resized to, in points.
 const MIN_SIZE: [f32; 2] = [960.0, 600.0];
 
-const ICON_PNG: &[u8] = include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/ai.storyteller.texturecraft.png");
-/// The Nightly window icon: the same artwork on the deeper background the package icon uses.
-const NIGHTLY_ICON_PNG: &[u8] = include_bytes!("../../../assets/app-icon/texturecraft-nightly.png");
+const ICON_PNG: &[u8] = &[];
+/// The Nightly window icon: empty when unbundled.
+const NIGHTLY_ICON_PNG: &[u8] = &[];
 
 /// The version line: a Nightly build names its exact feed identity and channel, and every other
 /// build keeps the workspace version with the commit and date it was built from.
