@@ -173,7 +173,7 @@ mod source_slot;
 pub mod state;
 mod surface_paint_point;
 pub mod symmetry;
-pub pub mod theme;
+pub mod theme;
 pub mod thumbs;
 mod tile_edits;
 mod tile_picture;
