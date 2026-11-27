@@ -39,6 +39,7 @@ pub struct QueuedAction {
     pub kind: ActionKind,
 }
 
+#[derive(Clone)]
 pub enum ActionKind {
     ExecuteCommand { cmd: String, params: Value },
     ExecuteRaw { method: String, params: Value },
@@ -110,7 +111,7 @@ fn enqueue_promise(queue: &ActionQueue, ctx: &egui::Context, kind: ActionKind) -
     let queue = Rc::clone(queue);
     let ctx = ctx.clone();
     Promise::new(&mut |resolve, reject| {
-        queue.borrow_mut().push_back(QueuedAction { resolve, reject, kind });
+        queue.borrow_mut().push_back(QueuedAction { resolve, reject, kind: kind.clone() });
         ctx.request_repaint();
     })
 }

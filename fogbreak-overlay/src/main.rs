@@ -19,7 +19,6 @@ fn main() {
 mod web_app {
     use std::cell::RefCell;
     use std::collections::VecDeque;
-    use std::io::Write as _;
     use std::rc::Rc;
     use std::sync::mpsc::{Receiver, Sender};
 
@@ -242,7 +241,7 @@ mod web_app {
                     return;
                 }
                 match self.app.session.add_smart_material_bytes(&bytes) {
-                    Ok(()) => {
+                    Ok(_) => {
                         let out = json!({ "ok": true, "kind": "material", "name": filename });
                         dispatch_host_event("open", &out);
                         resolve_ok(resolve, &out);
